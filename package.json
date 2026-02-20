@@ -1,0 +1,23 @@
+{
+  "name": "self-improving-english-tutor",
+  "version": "1.0.0",
+  "description": "A self-improving LLM-based English tutor using automated rubric evaluation and prompt optimization",
+  "main": "controller.py",
+  "scripts": {
+    "eval": "promptfoo eval",
+    "view": "promptfoo view",
+    "optimize": "python controller.py"
+  },
+  "keywords": [
+    "llm",
+    "education",
+    "prompt-engineering",
+    "self-improving",
+    "english-tutor"
+  ],
+  "author": "Rohit Mishra",
+  "license": "MIT",
+  "devDependencies": {
+    "promptfoo": "^0.0.0"
+  }
+}

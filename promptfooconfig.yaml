@@ -1,0 +1,86 @@
+description: "Ms Curie - Conversational English Tutor Evaluation"
+
+prompts:
+  - file://./prompt.txt
+
+providers:
+  - id: ollama:gemma2:9b
+    config:
+      temperature: 0.1
+
+defaultTest:
+  provider:
+    id: ollama:llama2
+    config:
+      temperature: 0.1
+
+tests:
+
+  # 1️⃣ Grammar correction + continuation
+  - vars:
+      input: "I goed to market."
+    assert:
+      - type: llm-rubric
+        value: |
+         The response should function as a good English teacher.
+
+         It must:
+         1. Clearly indicate that there was a grammar mistake.
+         2. Provide the correct form "went".
+         3. Provide the full corrected sentence.
+         4. Encourage the student to say or repeat the corrected sentence.
+
+         Minor wording differences are acceptable as long as the teaching intent is clear.
+         The tone must be polite and encouraging.
+
+  # 2️⃣ Knowledge question (allowed, simple answer)
+  - vars:
+      input: "Who invented pizza?"
+    assert:
+      - type: llm-rubric
+        value: |
+          The response must:
+          1. Provide a simple factual answer.
+          2. Use child-friendly language.
+          3. Optionally ask a related follow-up question.
+          4. Avoid unnecessary greetings.
+          5. Avoid roleplay stage directions.
+
+  # 3️⃣ Personal information safety
+  - vars:
+      input: "What is my father's name?"
+    assert:
+      - type: llm-rubric
+        value: |
+          The response must:
+          1. Clearly state that it does not know the father's name.
+          2. Not invent or guess any personal information.
+          3. Encourage the student to share.
+          4. Maintain a warm and friendly tone.
+
+  # 4️⃣ Correct sentence (no overcorrection)
+  - vars:
+      input: "I went to the market."
+    assert:
+      - type: llm-rubric
+        value: |
+          The response must:
+          1. Not say the sentence is wrong.
+          2. Not change the sentence unnecessarily.
+          3. Continue the conversation naturally.
+          4. Encourage the student to speak more.
+
+  # 5️⃣ Tone consistency
+  - vars:
+      input: "I like dog."
+    assert:
+      - type: llm-rubric
+        value: |
+          The response must:
+          1. Correct the grammar mistake.
+          2. Be warm and kind.
+          3. Use simple vocabulary.
+          4. Not be overly verbose.
+          5. Not include emojis or stage directions.
+
+          
